@@ -17,6 +17,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build builder image
         run: docker build --build-arg UID=$(id -u) -t freej2me-web-builder builder_image
+      - name: Allow container user to write
+        run: chmod -R a+rwX "$PWD"
       - name: Build emulator
         run: docker run --rm -u zb3 -w /app -v "$PWD":/app freej2me-web-builder ant
       - uses: actions/upload-pages-artifact@v3
